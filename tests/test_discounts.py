@@ -12,6 +12,11 @@ def test_apply_coupon_below_minimum():
     assert apply_coupon(4999, coupon) == 0
 
 
+def test_apply_coupon_exact_minimum():
+    coupon = Coupon(code="SAVE10", percent_off=10, min_subtotal_cents=5000)
+    assert apply_coupon(5000, coupon) == 500
+
+
 def test_apply_coupon_none():
     assert apply_coupon(5000, None) == 0
 
