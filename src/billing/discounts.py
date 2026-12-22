@@ -7,7 +7,7 @@ def apply_coupon(subtotal_cents: int, coupon: Coupon | None) -> int:
         return 0
     if subtotal_cents <= 0:
         return 0
-    if subtotal_cents <= coupon.min_subtotal_cents:
+    if subtotal_cents < coupon.min_subtotal_cents:
         return 0
     discount = (subtotal_cents * coupon.percent_off) // 100
     return min(discount, subtotal_cents)
